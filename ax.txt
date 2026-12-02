@@ -1,13 +1,43 @@
-#include<stdio.h>
-#include<stdlib.h>
-int main(){
-int queue[]={12,15,18,9,7,59,89,17};
-int total = 0;
-for(int i=0;i<7;i++){
-    printf("\n%d: diff: %d",queue[i],abs(queue[i+1]-queue[i]));
 
-    total += abs(queue[i+1]-queue[i]);
+# Create a dictionary
+students = {
+    "Ram": 85,
+    "Shyam": 35,
+    "Hari": 65,
+    "Sita": 90,
+    "Gita": 25
 }
-printf("\n total :%d",total);
-return 1;
-}
+
+# 1. Display all student names and marks
+print("All Students:")
+
+for name, mark in students.items():
+    print(name, ":", mark)
+
+# 2. Students who passed
+print("\nPassed Students:")
+
+for name, mark in students.items():
+    if mark >= 40:
+        print(name, mark)
+
+# 3. Display failed students
+print("\nFailed Students:")
+
+for name, mark in students.items():
+    if mark < 40:
+        print(name)
+
+# 4. Calculate class average
+total = sum(students.values())
+average = total / len(students)
+
+print("\nClass Average:", average)
+
+# 5. Find highest scoring student
+highest = max(students.values())
+
+for name, mark in students.items():
+    if mark == highest:
+        print("Highest Scoring Student:", name)
+        print("Marks:", mark)
