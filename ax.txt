@@ -1,43 +1,58 @@
+CREATE TABLE users (
+    u_id SERIAL PRIMARY KEY,
+    name VARCHAR(100),
+    address TEXT,
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255),
+    phone VARCHAR(20),
+    approved BOOLEAN DEFAULT FALSE
+);
 
-# Create a dictionary
-students = {
-    "Ram": 85,
-    "Shyam": 35,
-    "Hari": 65,
-    "Sita": 90,
-    "Gita": 25
-}
 
-# 1. Display all student names and marks
-print("All Students:")
 
-for name, mark in students.items():
-    print(name, ":", mark)
+CREATE TABLE units (
+    unit_id SERIAL PRIMARY KEY,
+    unit_name VARCHAR(100),
+    description TEXT
+);
 
-# 2. Students who passed
-print("\nPassed Students:")
 
-for name, mark in students.items():
-    if mark >= 40:
-        print(name, mark)
+CREATE TABLE products (
+    product_id SERIAL PRIMARY KEY,
+    unit_id INT REFERENCES units(unit_id),
+    product_name VARCHAR(150),
+    qty NUMERIC(10,2),
+    rate NUMERIC(10,2),
+    discount NUMERIC(10,2),
+    total NUMERIC(12,2),
+    date DATE DEFAULT CURRENT_DATE
+); 
 
-# 3. Display failed students
-print("\nFailed Students:")
 
-for name, mark in students.items():
-    if mark < 40:
-        print(name)
+CREATE TABLE sales (
+    s_id SERIAL PRIMARY KEY,
+    p_id INT REFERENCES products(product_id),
+    u_id INT REFERENCES users(u_id),
+    qty NUMERIC(10,2),
+    rate NUMERIC(10,2),
+    discount NUMERIC(10,2),
+    total NUMERIC(12,2),
+    date DATE DEFAULT CURRENT_DATE
+);
 
-# 4. Calculate class average
-total = sum(students.values())
-average = total / len(students)
 
-print("\nClass Average:", average)
+CREATE TABLE purchases (
+    purchase_id SERIAL PRIMARY KEY,
+    p_id INT REFERENCES products(product_id),
+    u_id INT REFERENCES users(u_id),
+    qty NUMERIC(10,2),
+    rate NUMERIC(10,2),
+    discount NUMERIC(10,2),
+    total NUMERIC(12,2),
+    date DATE DEFAULT CURRENT_DATE
+);
 
-# 5. Find highest scoring student
-highest = max(students.values())
 
-for name, mark in students.items():
-    if mark == highest:
-        print("Highest Scoring Student:", name)
-        print("Marks:", mark)
+SELECT table_name
+FROM information_schema.tables
+WHERE table_schema = 'public';
