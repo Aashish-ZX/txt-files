@@ -56,3 +56,11 @@ CREATE TABLE purchases (
 SELECT table_name
 FROM information_schema.tables
 WHERE table_schema = 'public';
+
+
+
+SELECT * FROM users;
+SELECT * FROM units;
+SELECT * FROM products;
+SELECT * FROM sales;
+SELECT * FROM purchases;
