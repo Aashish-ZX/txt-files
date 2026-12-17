@@ -1,66 +1,49 @@
-CREATE TABLE users (
-    u_id SERIAL PRIMARY KEY,
-    name VARCHAR(100),
-    address TEXT,
-    email VARCHAR(100) UNIQUE,
-    password VARCHAR(255),
-    phone VARCHAR(20),
-    approved BOOLEAN DEFAULT FALSE
-);
+
+class Account:
+    def __init__(self, aid, atype, balance):
+        self.aid = aid
+        self.atype = atype
+        self.balance = balance
+
+    def show(self):
+        print("Account ID:", self.aid)
+        print("Account Type:", self.atype)
+        print("Balance:", self.balance)
+
+    def deposit(self):
+        amount = float(input("Enter deposit amount: "))
+        self.balance += amount
+        print("Amount deposited successfully!")
+
+    def withdraw(self):
+        amount = float(input("Enter withdrawal amount: "))
+
+        if amount <= self.balance:
+            self.balance -= amount
+            print("Amount withdrawn successfully!")
+        else:
+            print("Insufficient balance!")
 
 
+a = Account(101, "Saving", 5000)
 
-CREATE TABLE units (
-    unit_id SERIAL PRIMARY KEY,
-    unit_name VARCHAR(100),
-    description TEXT
-);
+while True:
+    print("\n--- ACCOUNT MENU ---")
+    print("1. Deposit")
+    print("2. Withdraw")
+    print("3. Display")
+    print("4. Exit")
 
+    choice = int(input("Enter your choice: "))
 
-CREATE TABLE products (
-    product_id SERIAL PRIMARY KEY,
-    unit_id INT REFERENCES units(unit_id),
-    product_name VARCHAR(150),
-    qty NUMERIC(10,2),
-    rate NUMERIC(10,2),
-    discount NUMERIC(10,2),
-    total NUMERIC(12,2),
-    date DATE DEFAULT CURRENT_DATE
-); 
-
-
-CREATE TABLE sales (
-    s_id SERIAL PRIMARY KEY,
-    p_id INT REFERENCES products(product_id),
-    u_id INT REFERENCES users(u_id),
-    qty NUMERIC(10,2),
-    rate NUMERIC(10,2),
-    discount NUMERIC(10,2),
-    total NUMERIC(12,2),
-    date DATE DEFAULT CURRENT_DATE
-);
-
-
-CREATE TABLE purchases (
-    purchase_id SERIAL PRIMARY KEY,
-    p_id INT REFERENCES products(product_id),
-    u_id INT REFERENCES users(u_id),
-    qty NUMERIC(10,2),
-    rate NUMERIC(10,2),
-    discount NUMERIC(10,2),
-    total NUMERIC(12,2),
-    date DATE DEFAULT CURRENT_DATE
-);
-
-
-SELECT table_name
-FROM information_schema.tables
-WHERE table_schema = 'public';
-
-
-
-SELECT * FROM users;
-SELECT * FROM units;
-SELECT * FROM products;
-SELECT * FROM sales;
-SELECT * FROM purchases;
+    if choice == 1:
+        a.deposit()
+    elif choice == 2:
+        a.withdraw()
+    elif choice == 3:
+        a.show()
+    elif choice == 4:
+        print("Thank you!")
+        break
+    else:
+        print("Invalid choice!")
